@@ -32,8 +32,8 @@ public class ConexionMySQL {
      * Constructor de la clase
      *
      * @param usuario Usuario de la base de datos
-     * @param pass Contraseña del usuario
-     * @param bd Base de datos a la que nos conectamos
+     * @param pass    Contraseña del usuario
+     * @param bd      Base de datos a la que nos conectamos
      */
     public ConexionMySQL(String usuario, String pass, String bd) {
         HOST = "localhost";
@@ -110,5 +110,21 @@ public class ConexionMySQL {
         int fila = stmt.executeUpdate(consulta);
 
         return fila;
+    }
+
+    // Método para crear una tabla en MySQL
+    public void crearTabla(String sentencia) throws SQLException {
+        Statement stmt = connection.createStatement();
+        stmt.executeUpdate(sentencia);
+        stmt.close();
+        System.out.println("Se ha creado la tabla exitosamente");
+    }
+
+    // Método para eliminar una tabla en MySQL
+    public  void eliminarTabla(String sentencia) throws SQLException {
+        Statement stmt = connection.createStatement();
+        stmt.executeUpdate(sentencia);
+        stmt.close();
+        System.out.println("Se ha eliminado la tabla exitosamente");
     }
 }
